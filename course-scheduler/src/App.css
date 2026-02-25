@@ -1,0 +1,376 @@
+/* ================= GLOBAL RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #f3f6fb;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  width: 100%;
+  background: linear-gradient(to right, #1e3c72, #8e54e9);
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.navbar h2 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.nav-links button {
+  margin-left: 15px;
+  padding: 8px 22px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.active-btn {
+  background-color: white;
+  color: #1e3c72;
+}
+
+.nav-links button:not(.active-btn) {
+  background-color: black;
+  color: white;
+}
+
+.nav-links button:hover {
+  transform: translateY(-2px);
+}
+
+/* ================= AUTH LAYOUT ================= */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 90px);
+}
+
+/* ================= AUTH CARD ================= */
+.auth-card {
+  width: 420px;
+  background: #5fc6c8;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transition: 0.4s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-5px);
+}
+
+.auth-card h2 {
+  margin-bottom: 25px;
+  font-size: 28px;
+  color: white;
+}
+
+/* ================= FORM ================= */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 6px;
+  color: white;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 15px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background-color: #f3f6fb;
+  transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.3);
+}
+
+/* ================= BUTTON ================= */
+.primary-btn {
+  background: linear-gradient(to right, #0f3057, #00587a);
+  color: #ff6b6b;
+  border: none;
+  padding: 14px;
+  width: 100%;
+  border-radius: 35px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ================= COURSE PAGE ================= */
+.container {
+  padding: 50px 60px;
+}
+
+.section-title {
+  margin-bottom: 25px;
+  font-size: 28px;
+  color: #1e3c72;
+}
+
+/* ================= GRID ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* ================= COURSE CARD ================= */
+.course-card {
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+}
+
+.course-card h3 {
+  margin-bottom: 12px;
+  color: #1e3c72;
+}
+
+.course-card p {
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.secondary-btn {
+  margin-top: 12px;
+  background: #e0e0e0;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.secondary-btn:hover {
+  background: #d0d0d0;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 25px;
+  }
+
+  .auth-card {
+    width: 90%;
+  }
+
+  .container {
+    padding: 30px;
+  }
+}
+/* ===== REGISTER PAGE FIX ===== */
+
+.register-card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  width: 500px;
+}
+
+.register-card h2 {
+  color: #1e3c72;
+  margin-bottom: 25px;
+}
+
+.register-card label {
+  color: #333;
+  font-weight: 500;
+}
+
+.register-card input,
+.register-card select {
+  background: #f3f6fb;
+  color: #333;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.register-card input:focus,
+.register-card select:focus {
+  box-shadow: 0 0 0 3px rgba(142, 84, 233, 0.3);
+}
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+table {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+th {
+  background: #1e3c72;
+  color: white;
+  padding: 10px;
+}
+
+td {
+  padding: 8px;
+}
+.faculty-form-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.faculty-form-card {
+  width: 600px;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.faculty-form-card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #f7f9fc;
+}
+
+table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+th {
+  background: #1e3c72;
+  color: white;
+  padding: 12px;
+}
+
+td {
+  padding: 10px;
+}
+/* ===== TIMETABLE GRID ===== */
+
+.timetable-wrapper {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.timetable {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.timetable th {
+  background: #1e3c72;
+  color: white;
+  padding: 12px;
+  text-align: center;
+}
+
+.timetable td {
+  border: 1px solid #eee;
+  padding: 12px;
+  text-align: center;
+  height: 70px;
+}
+
+.timetable-cell {
+  background: #8e54e9;
+  color: white;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+/* ===== ADVANCED COURSE CARD ===== */
+.advanced-course-card {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.advanced-course-card:hover {
+  transform: translateY(-5px);
+}
+
+.course-header {
+  background: linear-gradient(to right, #8e54e9, #4776e6);
+  color: white;
+  padding: 15px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.course-body {
+  padding: 20px;
+}
+
+/* Mini Remove Button */
+.mini-remove-btn {
+  margin-top: 6px;
+  background: white;
+  color: red;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Disabled Button */
+button:disabled {
+  background: gray !important;
+  cursor: not-allowed;
+}
