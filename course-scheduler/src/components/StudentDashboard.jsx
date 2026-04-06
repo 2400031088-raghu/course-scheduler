@@ -1,9 +1,24 @@
 import { useState, useMemo } from "react";
 
 const StudentDashboard = ({ courses }) => {
+
+  // ✅ Fixed time mapping
+  const timeMap = {
+    "9-10": "09:00 AM - 09:50 AM",
+    "10-11": "10:00 AM - 10:50 AM",
+    "11-12": "11:00 AM - 11:50 AM",
+    "12-1": "12:00 PM - 12:50 PM",
+    "2-3": "02:00 PM - 02:50 PM",
+    "3-4": "03:00 PM - 03:50 PM",
+  };
+
+  // ✅ Registered Courses
   const [registered, setRegistered] = useState(
     JSON.parse(localStorage.getItem("registeredCourses")) || []
   );
+
+  // ✅ Modal state (MUST be inside component)
+  const [selectedCourse, setSelectedCourse] = useState(null);
 
   const saveToStorage = (data) => {
     localStorage.setItem("registeredCourses", JSON.stringify(data));
@@ -14,7 +29,7 @@ const StudentDashboard = ({ courses }) => {
     return registered.reduce((sum, c) => sum + Number(c.credits || 0), 0);
   }, [registered]);
 
-  // ✅ Register Course
+  // ✅ Register Course with clash detection
   const addCourse = (course) => {
     const clash = registered.some(
       (regCourse) =>
@@ -34,7 +49,7 @@ const StudentDashboard = ({ courses }) => {
     }
   };
 
-  // ❌ Remove
+  // ❌ Remove Course
   const removeCourse = (id) => {
     const updated = registered.filter((c) => c.id !== id);
     setRegistered(updated);
@@ -45,7 +60,7 @@ const StudentDashboard = ({ courses }) => {
     <div className="container">
       <h2>Student Dashboard</h2>
 
-      {/* ===== STATS SECTION ===== */}
+      {/* ===== STATS ===== */}
       <div className="grid">
         <div className="course-card">
           <h3>Total Courses</h3>
@@ -76,6 +91,7 @@ const StudentDashboard = ({ courses }) => {
                 <p><strong>Faculty:</strong> {course.faculty}</p>
                 <p><strong>Days:</strong> {course.days.join(", ")}</p>
                 <p><strong>Time:</strong> {course.time}</p>
+                <p><strong>Room:</strong> {course.room}</p>
                 <p><strong>Credits:</strong> {course.credits}</p>
 
                 <button
@@ -92,7 +108,7 @@ const StudentDashboard = ({ courses }) => {
         })}
       </div>
 
-      {/* ===== WEEKLY TIMETABLE ===== */}
+      {/* ===== TIMETABLE ===== */}
       <h3 style={{ marginTop: "40px" }}>Weekly Timetable</h3>
 
       <div className="timetable-wrapper">
@@ -121,17 +137,13 @@ const StudentDashboard = ({ courses }) => {
                   return (
                     <td key={day}>
                       {course ? (
-                        <div className="timetable-cell">
+                        <div
+                          className="timetable-cell clickable"
+                          onClick={() => setSelectedCourse(course)}
+                        >
                           <strong>{course.name}</strong>
                           <br />
                           {course.faculty}
-                          <br />
-                          <button
-                            className="mini-remove-btn"
-                            onClick={() => removeCourse(course.id)}
-                          >
-                            ✖
-                          </button>
                         </div>
                       ) : ""}
                     </td>
@@ -142,6 +154,27 @@ const StudentDashboard = ({ courses }) => {
           </tbody>
         </table>
       </div>
+
+      {/* ===== MODAL ===== */}
+      {selectedCourse && (
+        <div className="modal-overlay">
+          <div className="modal-card">
+            <h3>{selectedCourse.name}</h3>
+
+            <p><strong>Faculty:</strong> {selectedCourse.faculty}</p>
+            <p><strong>Time:</strong> {timeMap[selectedCourse.time]}</p>
+            <p><strong>Classroom:</strong> {selectedCourse.room}</p>
+            <p><strong>Credits:</strong> {selectedCourse.credits}</p>
+
+            <button
+              className="primary-btn"
+              onClick={() => setSelectedCourse(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

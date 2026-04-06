@@ -4,6 +4,8 @@ import Login from "./components/Login";
 import Register from "./components/Register";
 import StudentDashboard from "./components/StudentDashboard";
 import FacultyDashboard from "./components/FacultyDashboard";
+import AdminForm from "./components/AdminForm";
+import AdminView from "./components/AdminView";
 
 function App() {
   const [page, setPage] = useState("login");
@@ -56,46 +58,70 @@ function App() {
     setPage("login");
   };
 
-  return (
-    <>
-      <div className="navbar">
-        <h2>Course Scheduler</h2>
+return (
+  <>
+    {user ? (
+      <>
+        {/* ===== NAVBAR ===== */}
+        <div className="navbar">
+          <h2>Course Scheduler</h2>
 
-        <div className="nav-links">
-          {!user && (
-            <>
-              <button onClick={() => setPage("login")}>Login</button>
-              <button onClick={() => setPage("register")}>
-                Register
+          <div className="nav-links">
+            <button
+              className={page === "dashboard" ? "active-btn" : ""}
+              onClick={() => setPage("dashboard")}
+            >
+              Dashboard
+            </button>
+
+            {role === "Student" && (
+              <button
+                className={page === "courses" ? "active-btn" : ""}
+                onClick={() => setPage("courses")}
+              >
+                My Courses
               </button>
-            </>
-          )}
+            )}
 
-          {user && (
-            <button onClick={handleLogout}>Logout</button>
-          )}
+            {role === "Faculty" && (
+              <button
+                className={page === "manage" ? "active-btn" : ""}
+                onClick={() => setPage("manage")}
+              >
+                Manage Courses
+              </button>
+            )}
+
+            <button onClick={handleLogout}>
+              Logout
+            </button>
+          </div>
         </div>
-      </div>
 
-      {page === "login" && (
-        <Login onLogin={handleLogin} />
-      )}
-      {page === "register" && (
-        <Register onSwitch={() => setPage("login")} />
-      )}
-      {page === "dashboard" &&
-        role === "Student" && (
+        {/* ===== PAGE CONTENT ===== */}
+        {role === "Student" && page === "dashboard" && (
           <StudentDashboard courses={courses} />
         )}
-      {page === "dashboard" &&
-        role === "Faculty" && (
+
+        {role === "Faculty" && page === "manage" && (
           <FacultyDashboard
             courses={courses}
             setCourses={setCourses}
           />
         )}
-    </>
-  );
+      </>
+    ) : (
+      <>
+        {page === "login" && (
+          <Login onLogin={handleLogin} />
+        )}
+        {page === "register" && (
+          <Register onSwitch={() => setPage("login")} />
+        )}
+      </>
+    )}
+  </>
+);
 }
 
 export default App;

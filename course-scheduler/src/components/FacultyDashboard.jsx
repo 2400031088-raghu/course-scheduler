@@ -7,6 +7,8 @@ const FacultyDashboard = ({ courses, setCourses }) => {
     days: "",
     time: "",
     credits: "",
+    room: "",
+
   });
 
   const [search, setSearch] = useState("");
@@ -37,6 +39,7 @@ const FacultyDashboard = ({ courses, setCourses }) => {
     days: newDays,
     time: newCourse.time,
     credits: Number(newCourse.credits),
+    room: newCourse.room,
   };
 
   setCourses([...courses, course]);
@@ -123,6 +126,13 @@ const FacultyDashboard = ({ courses, setCourses }) => {
             setNewCourse({ ...newCourse, credits: e.target.value })
           }
         />
+        <input
+  placeholder="Classroom (e.g., C208)"
+  value={newCourse.room}
+  onChange={(e) =>
+    setNewCourse({ ...newCourse, room: e.target.value })
+  }
+/>
 
         <button
           className="primary-btn"
@@ -152,6 +162,7 @@ const FacultyDashboard = ({ courses, setCourses }) => {
               <th>Days</th>
               <th>Time</th>
               <th>Credits</th>
+               <th>Room</th>  
               <th>Action</th>
             </tr>
           </thead>
@@ -163,6 +174,7 @@ const FacultyDashboard = ({ courses, setCourses }) => {
                 <td>{course.days.join(", ")}</td>
                 <td>{course.time}</td>
                 <td>{course.credits}</td>
+                <td>{course.room}</td> 
                 <td>
                   <button
                     className="secondary-btn"

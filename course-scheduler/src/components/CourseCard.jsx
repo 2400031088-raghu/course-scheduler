@@ -1,20 +1,22 @@
-import React from 'react';
+import { useEffect, useState } from "react";
 
-const CourseCard = ({ course, actionText, onAction, color = "#eee" }) => {
+const StudentDashboard = () => {
+  const [courses, setCourses] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:8080/api/courses")
+      .then(res => res.json())
+      .then(data => setCourses(data))
+      .catch(err => console.error(err));
+  }, []);
+
   return (
-    <div style={{ ...cardStyle, borderLeft: `5px solid ${color}` }}>
-      <div>
-        <h4 style={{ margin: '0 0 5px 0' }}>{course.name}</h4>
-        <p style={{ fontSize: '0.9rem', color: '#666', margin: 0 }}>
-          {course.instructor} | <strong>{course.time}</strong>
-        </p>
-      </div>
-      <button 
-        onClick={() => onAction(course)}
-        style={buttonStyle(actionText === 'Drop' ? '#ff4d4d' : '#007bff')}
-      >
-        {actionText}
-      </button>
+    <div>
+      {courses.map((course, index) => (
+        <div key={index}>
+          <h3>{course.name}</h3>
+        </div>
+      ))}
     </div>
   );
 };

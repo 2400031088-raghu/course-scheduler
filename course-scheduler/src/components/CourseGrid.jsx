@@ -1,3 +1,4 @@
+
 const CourseGrid = () => {
   const courses = [
     {

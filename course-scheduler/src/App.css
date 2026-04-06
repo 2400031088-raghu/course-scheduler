@@ -7,18 +7,18 @@
 }
 
 body {
-  background-color: #f3f6fb;
+  background-color: #3c6e8c;
 }
 
 /* ================= NAVBAR ================= */
 .navbar {
   width: 100%;
-  background: linear-gradient(to right, #1e3c72, #8e54e9);
+  background: linear-gradient(to right, #1e3c72, #62498b);
   padding: 18px 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: white;
+  color: rgb(156, 115, 115);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
@@ -38,7 +38,7 @@ body {
 }
 
 .active-btn {
-  background-color: white;
+  background-color: rgb(91, 66, 66);
   color: #1e3c72;
 }
 
@@ -373,4 +373,46 @@ td {
 button:disabled {
   background: gray !important;
   cursor: not-allowed;
+}
+/* ===== CLICKABLE TIMETABLE ===== */
+.clickable {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.clickable:hover {
+  transform: scale(1.05);
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 400px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-card h3 {
+  margin-bottom: 15px;
+  color: var(--primary);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
